@@ -1,6 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,37 +10,45 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing
 /coverage
 
-# next.js
+# Next.js & Build Output
 /.next/
 /out/
-
-# production
 /build
 
-# misc
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating System
 .DS_Store
+Thumbs.db
 *.pem
 
-# debug
+# Debug Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Environment Files
 .env*
+!.env.example
 
-# vercel
+# Vercel
 .vercel
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
-# scraper debug files
+# Temporary Scraper & Debug HTML/JSON Dumps
 *-debug.html
 *-debug.json
 cie-page-fetched.html
@@ -48,3 +56,15 @@ courses-debug.json
 otp-failed.html
 dashboard-debug.html
 otp-page-debug.html
+
+# AI Agent & Scratch Debug Notes
+AGENTS.md
+CLAUDE.md
+DEBUG-INSTRUCTIONS.md
+DEBUG-*.md
+QUICK-START.md
+SCRAPING-STATUS.md
+SCRAPING-*.md
+SOLUTION.md
+TESTING-GUIDE.md
+TESTING-*.md
