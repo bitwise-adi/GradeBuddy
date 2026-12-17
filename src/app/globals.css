@@ -751,12 +751,26 @@ body::before {
 
 .sim-row {
   display: grid;
-  grid-template-columns: 1fr 80px 80px 140px;
+  grid-template-columns: 1fr 70px 80px 100px 130px;
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
   transition: background var(--transition-fast);
+}
+
+.sim-see {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-mobile-label {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .sim-row:hover {
@@ -1073,10 +1087,51 @@ body::before {
     grid-template-columns: 1fr;
   }
 
+  .sim-row-header {
+    display: none;
+  }
+
   .sim-row {
-    grid-template-columns: 1fr 60px 60px 100px;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
+    grid-template-columns: auto auto 1fr minmax(105px, auto);
+    grid-template-areas:
+      "course course course course"
+      "credits cie see select";
+    gap: 0.65rem 0.6rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .sim-course-info {
+    grid-area: course;
+    min-width: 0;
+  }
+
+  .sim-credits {
+    grid-area: credits;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .sim-cie {
+    grid-area: cie;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .sim-see {
+    grid-area: see;
+    justify-content: flex-start;
+  }
+
+  .sim-select-wrap {
+    grid-area: select;
+  }
+
+  .sim-mobile-label {
+    display: inline;
+  }
+
+  .sgpa-display {
+    padding: 1.5rem 1rem;
   }
 
   .sgpa-value {
@@ -1084,8 +1139,9 @@ body::before {
   }
 
   .sgpa-summary {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0.75rem;
   }
 
   .manual-course-row {
@@ -1118,9 +1174,18 @@ body::before {
     font-size: 2rem;
   }
 
-  .sim-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+  .tabs {
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 0.55rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .gpa-select {
+    font-size: 0.85rem;
+    padding: 0.45rem 1.4rem 0.45rem 0.5rem;
   }
 }
 
