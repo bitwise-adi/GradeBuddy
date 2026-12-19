@@ -164,7 +164,45 @@ export function getGPAForMarks(marks: number): number {
 }
 
 /**
- * Calculate best and worst possible SGPA.
+ * Get the highest achievable GPA for a course based on its CIE marks.
+ * Uses calculateRequiredSEE so it stays strictly consistent with the calculator table.
+ */
+function getMaxAchievableGPA(course: Course): number {
+  const cieStd = course.cieMax > 0 ? (course.cieMarks / course.cieMax) * 100 : 0;
+
+  if (!course.hasSEE) {
+    return getGPAForMarks(cieStd);
+  }
+
+  for (const entry of GRADE_SCALE) {
+    if (entry.gpa === 0) break;
+    const req = calculateRequiredSEE(course.cieMarks, course.cieMax, entry.gpa);
+    if (req.status !== 'impossible') {
+      return entry.gpa;
+    }
+  }
+
+  return 0;
+}
+
+/**
+ * Get the lowest passing GPA for a course (without assuming a separate SEE minimum).
+ * If CIE alone forces a grade higher than P (e.g., CIE = 100 -> final >= 50 -> C),
+ * returns that grade; otherwise returns P (5).
+ */
+function getMinPassingGPA(course: Course): number {
+  const cieStd = course.cieMax > 0 ? (course.cieMarks / course.cieMax) * 100 : 0;
+
+  if (!course.hasSEE) {
+    return getGPAForMarks(cieStd);
+  }
+
+  const minFinalWithoutSEE = Math.floor(cieStd / 2);
+  return Math.max(5, getGPAForMarks(minFinalWithoutSEE));
+}
+
+/**
+ * Calculate best (highest achievable) and worst (lowest passing) possible SGPA.
  */
 export function calculateSGPARange(courses: Course[]): {
   best: number;
@@ -173,13 +211,13 @@ export function calculateSGPARange(courses: Course[]): {
 } {
   const coursesWithBest: CourseWithGPA[] = courses.map(c => ({
     ...c,
-    selectedGPA: 10,
+    selectedGPA: getMaxAchievableGPA(c),
     requiredSEE: null,
   }));
 
   const coursesWithWorst: CourseWithGPA[] = courses.map(c => ({
     ...c,
-    selectedGPA: c.hasSEE ? 5 : getGPAForMarks((c.cieMarks / c.cieMax) * 100),
+    selectedGPA: getMinPassingGPA(c),
     requiredSEE: null,
   }));
 
